@@ -1,0 +1,99 @@
+body {
+  display: flex; /* Enables Flexbox */
+  justify-content: center; /* Centers content horizontally */
+  align-items: center; /* Centers content vertically */
+  min-height: 100vh; /* Ensures the body takes full viewport height */
+  margin: 0; /* Removes default body margin */
+  background-color: #f0f2f5; /* Just an example background color */
+  font-family: Arial, sans-serif; /* Example font */
+}
+
+.container {
+  /* You might want to add some styling to your container itself */
+  background-color: white;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  display: flex; /* Make the container a flex container too if you want .content and .formError side-by-side or stacked */
+  flex-direction: column; /* Stack .content and .formError vertically within .container */
+  gap: 20px; /* Space between .content and .formError */
+  width: 90%; /* Adjust as needed */
+  max-width: 400px; /* Max width for the container */
+  text-align: center; /* Center text within the container */
+}
+
+/* Add or adjust other styles from your existing style.css */
+.content h1 {
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.form-group {
+  margin-bottom: 15px;
+  position: relative; /* For the eye icon positioning */
+}
+
+.form-group input {
+  width: calc(100% - 20px); /* Adjust padding */
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.form-group span {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #555;
+}
+
+button[type="submit"] {
+  width: 100%;
+  padding: 10px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+button[type="submit"]:hover {
+  background-color: #0056b3;
+}
+
+.text-danger {
+  color: red;
+  margin-bottom: 15px;
+}
+
+
+/* Loader styles - ensure these are defined if you use them */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.8);
+    display: none; /* Hidden by default, show with JavaScript */
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.loader {
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #3498db;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 2s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}

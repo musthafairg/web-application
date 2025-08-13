@@ -1,0 +1,48 @@
+
+    <link rel="stylesheet" href="/styles/userRegister.css">
+
+
+    <div class="signup-container">
+        <form class="signup-form" action="/user/register" method="post">
+            <h2>Create Your Account</h2>
+            <h4 class="text-danger">{{msg}}</h4>
+            <div class="input-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" placeholder="Choose a username" >
+            </div>
+           
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Create a password" >
+            </div>
+           
+            <button type="submit" class="signup-btn">Sign Up</button>
+
+        </form>
+    </div>
+
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+    document.querySelector('form').addEventListener('submit',formValidate)
+})
+
+    function formValidate(e){
+        e.preventDefault()
+        let username=document.getElementById("username").value
+        let password=document.getElementById("password").value
+
+        if(username==""||password==""){
+           swal("All Fields are Required...!");
+            return false
+        }
+        if(username.length < 5){
+            swal("Username must be atleast 5 Characters long.")
+            return false
+        }
+        if(password.length < 8){
+            swal("Password must be at least 8 characters long")
+            return false
+        }
+        e.target.submit()
+    }
+</script>
